@@ -1,4 +1,4 @@
-# RA-Predict: Machine Learning-Based Rheumatoid Arthritis Prediction Tool
+# RA-Predict: Machine Learning-Based Tool To Distinguish Rheumatoid Arthritis from Other Musculoskeletal Disorders Using Routine Demographic and Clinical Data: Added Value Beyond Classification-Criteria Biomarkers
 
 ## Overview
 
@@ -65,16 +65,6 @@ http://localhost:8501
 2. Submit the input data through the application interface.
 3. The model will generate an RA prediction result.
 
-## Model Information
-
-The prediction engine is powered by a trained machine learning model stored at:
-
-```
-model/RA_Predict_XGB.json
-```
-
-The model was developed using clinical and laboratory features relevant to rheumatoid arthritis prediction.
-
 ## Requirements
 
 The required Python packages are listed in:
@@ -97,9 +87,9 @@ This project is released under the MIT License. See the `LICENSE` file for detai
 
 If you use RA-Predict in your research, please cite 
 ```
-Explainable Machine Learning Framework for Rheumatoid Arthritis Prediction in Pakistani Patients 
+Explainable Machine Learning to Distinguish Rheumatoid Arthritis from Other Musculoskeletal Disorders Using Routine Demographic and Clinical Data: Added Value Beyond Classification-Criteria Biomarkers
 
-Maha Yousaf1,†, Dur E Nishwa1,†, Saadia Iftikhar2, Shaheen Shahzad2, Zeeshan Abbas3,*, Seung Won Lee1,4,5,6,7* 
+Maha Yousaf, Dur E Nishwa, Saadia Iftikhar, Shaheen Shahzad, Seung Won Lee
 ```
 ## Contact
 
