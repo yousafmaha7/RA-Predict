@@ -1,0 +1,137 @@
+{
+  "xgboost_version": "3.4.1",
+  "models": [
+    {
+      "id": "full",
+      "name": "All laboratory tests",
+      "short": "10-predictor model",
+      "description": "ESR, CRP, anti-CCP, haemoglobin and uric acid, plus five clinical questions.",
+      "model_file": "RA_Predict_full.json",
+      "background_file": "background_full.csv",
+      "features": [
+        "ESR",
+        "CRP",
+        "Anti-CCP",
+        "HB Level",
+        "Uric Acid Level",
+        "Family History",
+        "Fatigue",
+        "Hypertension",
+        "Diabetes",
+        "Insomnia"
+      ],
+      "continuous": [
+        "ESR",
+        "CRP",
+        "Anti-CCP",
+        "HB Level",
+        "Uric Acid Level"
+      ],
+      "binary": [
+        "Family History",
+        "Fatigue",
+        "Hypertension",
+        "Diabetes",
+        "Insomnia"
+      ],
+      "train_ranges": {
+        "ESR": [
+          4.0,
+          140.0
+        ],
+        "CRP": [
+          0.0,
+          98.0
+        ],
+        "Anti-CCP": [
+          3.29,
+          98.0
+        ],
+        "HB Level": [
+          6.2,
+          14.1
+        ],
+        "Uric Acid Level": [
+          0.4,
+          20.0
+        ]
+      },
+      "performance": {
+        "cv_auc": 0.997,
+        "cv_sensitivity": 0.967,
+        "cv_specificity": 0.971,
+        "cv_accuracy": 0.969,
+        "test_auc": 0.986,
+        "test_sensitivity": 1.0,
+        "test_specificity": 0.9
+      },
+      "params": {
+        "subsample": 0.9,
+        "reg_lambda": 0.1,
+        "n_estimators": 100,
+        "min_child_weight": 2,
+        "max_depth": 5,
+        "learning_rate": 0.2,
+        "gamma": 0,
+        "colsample_bytree": 0.1
+      }
+    },
+    {
+      "id": "routine",
+      "name": "Without ESR, CRP and anti-CCP",
+      "short": "7-predictor model",
+      "description": "Haemoglobin and uric acid, plus five clinical questions. Leaves out the inflammatory and serological markers that form part of the RA classification criteria, so it is less accurate.",
+      "model_file": "RA_Predict_routine.json",
+      "background_file": "background_routine.csv",
+      "features": [
+        "HB Level",
+        "Uric Acid Level",
+        "Family History",
+        "Fatigue",
+        "Hypertension",
+        "Diabetes",
+        "Insomnia"
+      ],
+      "continuous": [
+        "HB Level",
+        "Uric Acid Level"
+      ],
+      "binary": [
+        "Family History",
+        "Fatigue",
+        "Hypertension",
+        "Diabetes",
+        "Insomnia"
+      ],
+      "train_ranges": {
+        "HB Level": [
+          6.2,
+          14.1
+        ],
+        "Uric Acid Level": [
+          0.4,
+          20.0
+        ]
+      },
+      "performance": {
+        "cv_auc": 0.924,
+        "cv_sensitivity": 0.846,
+        "cv_specificity": 0.865,
+        "cv_accuracy": 0.856,
+        "test_auc": 0.916,
+        "test_sensitivity": 0.9,
+        "test_specificity": 0.85
+      },
+      "params": {
+        "subsample": 1.0,
+        "reg_lambda": 0,
+        "n_estimators": 1000,
+        "min_child_weight": 2,
+        "max_depth": 12,
+        "learning_rate": 0.02,
+        "gamma": 0,
+        "colsample_bytree": 0.1
+      }
+    }
+  ]
+}
